@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Your personal config (see note below)
+.env
+
+# Generated at runtime
+monitors.csv
+test.csv
+
+# NirSoft tools: users download these themselves
+assets/MultiMonitorTool.exe
+assets/nircmd.exe
+assets/GUIPropView.exe
