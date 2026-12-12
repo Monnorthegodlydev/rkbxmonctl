@@ -63,23 +63,17 @@ NirSoft's terms allow free redistribution only if the package is unmodified and 
 
 ## Configuration
 
-Create a `.env` file in the project folder (copy `.env.example` if there is one):
+Create a `.env` file in the project folder (copy `.env.example` if there is one) with the path to your DJ program:
 
 ```
-SEL_MON=\\.\DISPLAY1
 DJ_PROG_PATH=C:\Program Files\rekordbox\rekordbox 7.x.x\rekordbox.exe
 ```
 
 | Setting | Meaning |
 | --- | --- |
-| `SEL_MON` | The Windows device name of the DJ monitor, e.g. `\\.\DISPLAY1`. You can also change it later from the tray menu, and your choice is saved when you quit. |
 | `DJ_PROG_PATH` | Full path to the DJ program's `.exe`. The filename part is used to find its process. |
 
-To find your monitor names, run this from the `assets` folder and look at the `Name` column:
-
-```
-.\MultiMonitorTool.exe /stext monitors.txt
-```
+That's the only setting you need to edit. The app keeps its own internal settings in the same file, so leave any other lines alone.
 
 ## Usage
 
@@ -87,7 +81,7 @@ To find your monitor names, run this from the `assets` folder and look at the `N
 python main.py
 ```
 
-A tray icon appears. Right-click it for the menu:
+A tray icon appears. On first run, pick your DJ monitor from the list in the tray menu before starting a session. Right-click the icon for the menu:
 
 - **Toggle Monitor** - start or end a DJ session (also the default left-click action)
 - **Monitor list** - pick the DJ monitor (a tick shows the current one). Locked while a session is running.
@@ -110,7 +104,7 @@ Windows won't move a maximised window to another monitor, so the window is resto
 
 ## Troubleshooting
 
-- **Rekordbox opens but doesn't move.** Make sure the DJ monitor is enabled and `SEL_MON` matches a `Name` from the `/stext` output above. If Rekordbox runs as administrator, run this app as administrator too, otherwise Windows blocks it from moving the window.
+- **Rekordbox opens but doesn't move.** Use *Refresh* in the tray menu and pick the DJ monitor again. If Rekordbox runs as administrator, run this app as administrator too, otherwise Windows blocks it from moving the window.
 - **A window ends up on the wrong monitor.** Use *Refresh* in the tray menu. Windows can renumber `\\.\DISPLAYn` names when monitors are enabled or disabled.
 - **Unsaved work.** Ending a session in *Exit* mode asks apps on the DJ monitor to close. They may show a "save changes?" prompt. Stopping a session can lose unsaved work if you ignore it.
 
